@@ -1,4 +1,4 @@
-# nycggurban
+# nycggurban ![](reference/figures/nycggurban.png)
 
 nycggurban is a ggplot2 extension for thematic maps in the manner of
 Joseph Passonneau and Richard Saul Wurman’s *Urban Atlas: 20 American
