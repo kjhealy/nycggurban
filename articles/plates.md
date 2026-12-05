@@ -132,10 +132,13 @@ with a lattice of brick-red disc symbols over a faint tan street map.
 Solid discs mark the densest cells, on the Upper East and Upper West
 Sides.](plates_files/figure-html/density-1.png)
 
-## Personal income
+## Aggregate income
 
 [`geom_urban_rings()`](https://kjhealy.github.io/nycggurban/reference/geom_urban_rings.md)
-is the income symbol, with seven levels. The `ink` argument of
+is the income symbol, with seven levels. The quantity is the total
+income of all the residents of a cell, not an average or a median, so
+the legend says so. A cell can have a high total because its residents
+are rich or because there are many of them. The `ink` argument of
 [`theme_urban()`](https://kjhealy.github.io/nycggurban/reference/theme_urban.md)
 sets the legend in the ink of the variable.
 
@@ -143,7 +146,7 @@ sets the legend in the ink of the variable.
 
 income_scale <- function(...) {
   scale_level_binned(
-    name = "PERSONAL INCOME · $ MILLIONS",
+    name = "AGGREGATE INCOME · $ MILLIONS",
     breaks = c(1, 5, 15, 30, 60, 120, 250),
     ...
   )

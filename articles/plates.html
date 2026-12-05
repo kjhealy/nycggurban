@@ -173,15 +173,18 @@ heavier.</p>
 <p><img src="plates_files/figure-html/density-1.png" class="r-plt" alt="A map of Manhattan, western Brooklyn and Queens, and the south Bronx with a lattice of brick-red disc symbols over a faint tan street map. Solid discs mark the densest cells, on the Upper East and Upper West Sides." width="100%"></p>
 </div>
 <div class="section level2">
-<h2 id="personal-income">Personal income<a class="anchor" aria-label="anchor" href="#personal-income"></a>
+<h2 id="aggregate-income">Aggregate income<a class="anchor" aria-label="anchor" href="#aggregate-income"></a>
 </h2>
 <p><code><a href="../reference/geom_urban_rings.html">geom_urban_rings()</a></code> is the income symbol, with seven
-levels. The <code>ink</code> argument of <code><a href="../reference/theme_urban.html">theme_urban()</a></code> sets
+levels. The quantity is the total income of all the residents of a cell,
+not an average or a median, so the legend says so. A cell can have a
+high total because its residents are rich or because there are many of
+them. The <code>ink</code> argument of <code><a href="../reference/theme_urban.html">theme_urban()</a></code> sets
 the legend in the ink of the variable.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">income_scale</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">...</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="../reference/scale_level_binned.html">scale_level_binned</a></span><span class="op">(</span></span>
-<span>    name <span class="op">=</span> <span class="st">"PERSONAL INCOME · $ MILLIONS"</span>,</span>
+<span>    name <span class="op">=</span> <span class="st">"AGGREGATE INCOME · $ MILLIONS"</span>,</span>
 <span>    breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">5</span>, <span class="fl">15</span>, <span class="fl">30</span>, <span class="fl">60</span>, <span class="fl">120</span>, <span class="fl">250</span><span class="op">)</span>,</span>
 <span>    <span class="va">...</span></span>
 <span>  <span class="op">)</span></span>
