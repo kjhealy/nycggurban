@@ -64,7 +64,8 @@ pitch <- attr(grid, "pitch")
 cells <- urban_aggregate(blocks, grid, c("total_pop", "income")) |>
   st_drop_geometry()
 
-cells
+nrow(cells)
+head(cells)
 ```
 
 The pitch is given in metres and converted to the units of the coordinate
