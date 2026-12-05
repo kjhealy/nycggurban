@@ -118,9 +118,12 @@ ggplot() +
   theme_urban(base_size = 7)
 ```
 
-## Personal income
+## Aggregate income
 
-`geom_urban_rings()` is the income symbol, with seven levels. The `ink`
+`geom_urban_rings()` is the income symbol, with seven levels. The quantity
+is the total income of all the residents of a cell, not an average or a
+median, so the legend says so. A cell can have a high total because its
+residents are rich or because there are many of them. The `ink`
 argument of `theme_urban()` sets the legend in the ink of the variable.
 
 ```{r}
@@ -131,7 +134,7 @@ argument of `theme_urban()` sets the legend in the ink of the variable.
 #|   of brownstone Brooklyn; lighter rings cover the Bronx and outer Brooklyn.
 income_scale <- function(...) {
   scale_level_binned(
-    name = "PERSONAL INCOME · $ MILLIONS",
+    name = "AGGREGATE INCOME · $ MILLIONS",
     breaks = c(1, 5, 15, 30, 60, 120, 250),
     ...
   )
