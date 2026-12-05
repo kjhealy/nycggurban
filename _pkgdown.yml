@@ -1,0 +1,44 @@
+authors:
+  Kieran Healy:
+    href: http://kieranhealy.org
+
+url: https://kjhealy.github.io/nycggurban/
+template:
+  bootstrap: 5
+
+reference:
+- title: Lattice
+  contents:
+  - urban_grid
+  - urban_aggregate
+- title: Panels
+  contents:
+  - urban_panel
+- title: Symbol geoms
+  contents:
+  - geom_urban_disc
+  - geom_urban_rings
+  - geom_urban_square
+  - starts_with("draw_key_urban")
+- title: Scales and legends
+  contents:
+  - scale_level_binned
+  - scale_style_discrete
+  - guide_urban
+- title: Inks, type, and theme
+  contents:
+  - urban_inks
+  - urban_fonts
+  - theme_urban
+- title: Base map
+  contents:
+  - layer_urban_base
+- title: Package
+  contents:
+  - nycggurban-package
+
+articles:
+- title: Articles
+  navbar: ~
+  contents:
+  - articles/plates

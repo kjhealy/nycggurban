@@ -1,0 +1,12 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+.DS_Store
+.claude
+CLAUDE.md
+docs
+sources
+scratch
+.httr-oauth
+.quarto

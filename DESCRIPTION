@@ -1,0 +1,42 @@
+Package: nycggurban
+Title: Urban Atlas Style Thematic Maps for 'ggplot2'
+Version: 0.0.0.9000
+Authors@R: 
+    person("Kieran", "Healy", , "kjhealy@gmail.com", role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0001-9114-981X"))
+Description: A 'ggplot2' extension for thematic maps in the style of
+    Passonneau and Wurman's 'Urban Atlas: 20 American Cities' (1966):
+    graded symbols on a regular lattice, spot-colour inks, and matching
+    scales, legends, and themes.
+License: MIT + file LICENSE
+URL: https://kjhealy.github.io/nycggurban/, https://github.com/kjhealy/nycggurban
+BugReports: https://github.com/kjhealy/nycggurban/issues
+Config/roxygen2/version: 8.1.1
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Suggests: 
+    dplyr,
+    ggnewscale,
+    knitr,
+    nycdemog,
+    nyclion,
+    nycmaps,
+    ragg,
+    rmarkdown,
+    testthat (>= 3.0.0),
+    vdiffr,
+    withr
+Config/testthat/edition: 3
+Imports: 
+    cli,
+    ggplot2 (>= 4.0.0),
+    grid,
+    rlang,
+    scales,
+    sf,
+    systemfonts,
+    units
+Remotes:
+    kjhealy/nycdemog,
+    kjhealy/nyclion,
+    kjhealy/nycmaps
