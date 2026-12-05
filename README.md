@@ -5,6 +5,7 @@
 
 <!-- badges: start -->
 
+[![R-CMD-check](https://github.com/kjhealy/nycggurban/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/kjhealy/nycggurban/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 nycggurban is a ggplot2 extension for thematic maps in the manner of
