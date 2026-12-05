@@ -119,10 +119,10 @@ ggplot() +
   coord_urban(panel) +
   labs(caption = "NEW YORK WEST · 2020") +
   theme_urban(base_size = 7)
-#> Warning: Can't find the font family "Urban Caps".
+#> Warning: Can't find the font family "Manifold Extended CF".
 #> ℹ Using the default sans-serif instead.
 #> This warning is displayed once per session.
-#> Warning: Can't find the font family "Urban Text".
+#> Warning: Can't find the font family "Manifold CF".
 #> ℹ Using the default sans-serif instead.
 #> This warning is displayed once per session.
 ```

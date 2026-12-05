@@ -19,7 +19,7 @@ urban_panel(
   anchor = c("southwest", "centre")
 )
 
-coord_urban(panel, ...)
+coord_urban(panel = NULL, ...)
 
 urban_panel_size(
   panel,
@@ -58,11 +58,16 @@ urban_panel_size(
 - panel:
 
   A panel made by `urban_panel()`, or any `bbox`, `sf`, or `sfc` object.
+  For `coord_urban()` the default, `NULL`, gives a Cartesian coordinate
+  system instead, for charts.
 
 - ...:
 
   Other arguments passed on to
-  [`ggplot2::coord_sf()`](https://ggplot2.tidyverse.org/reference/ggsf.html).
+  [`ggplot2::coord_sf()`](https://ggplot2.tidyverse.org/reference/ggsf.html),
+  or to
+  [`ggplot2::coord_cartesian()`](https://ggplot2.tidyverse.org/reference/coord_cartesian.html)
+  when `panel` is `NULL`.
 
 - scale:
 
@@ -83,7 +88,10 @@ urban_panel_size(
 `urban_panel()` returns a `bbox` object, with the pitch in the units of
 `crs` in its `"pitch"` attribute.
 
-`coord_urban()` returns a ggplot2 coordinate system.
+`coord_urban()` returns a ggplot2 coordinate system. It is also what
+prints a layer over those beneath it when the layer has
+`overprint = TRUE`; see
+[`geom_urban_disc()`](https://kjhealy.github.io/nycggurban/reference/geom_urban_disc.md).
 
 `urban_panel_size()` returns a named numeric vector, `width` and
 `height`, suitable for

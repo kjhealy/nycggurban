@@ -151,10 +151,15 @@ geom_urban_disc(
 - overprint:
 
   If `TRUE`, the layer is printed over what lies beneath it as a second
-  ink would be: overlapping inks darken (the multiply blend mode). This
-  needs a graphics device that supports compositing, such as those of
-  the ragg and svglite packages, or
-  [`cairo_pdf()`](https://rdrr.io/r/grDevices/cairo.html).
+  ink would be: overlapping inks darken (the multiply blend mode). Two
+  saturated inks multiply to a colour close to black. For a different
+  mix, give the name of another blend mode: `"darken"`, `"overlay"`,
+  `"soft.light"`, `"hard.light"`, `"color.burn"`, `"exclusion"`, or
+  `"difference"`. The plot must use
+  [`coord_urban()`](https://kjhealy.github.io/nycggurban/reference/urban_panel.md),
+  which composes the layers. The graphics device must support
+  compositing, as those of the ragg package and
+  [`cairo_pdf()`](https://rdrr.io/r/grDevices/cairo.html) do.
 
 - na.rm:
 

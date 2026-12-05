@@ -67,17 +67,16 @@ drawn in the base-map tan unless a colour is given.
 
 ## Graphics devices
 
-The package registers the font sets through systemfonts. Draw plots that
-use this theme on a device that supports systemfonts, such as those of
-the ragg or svglite packages. The base
-[`pdf()`](https://rdrr.io/r/grDevices/pdf.html) device cannot use these
-fonts. Use [`cairo_pdf()`](https://rdrr.io/r/grDevices/cairo.html) for
-PDF output.
+The fonts are system fonts. Draw plots that use this theme on a device
+that can find system fonts, such as those of the ragg or svglite
+packages, or [`cairo_pdf()`](https://rdrr.io/r/grDevices/cairo.html) for
+PDF output. The base [`pdf()`](https://rdrr.io/r/grDevices/pdf.html)
+device cannot use these fonts.
 
 ## Examples
 
 ``` r
-# The fonts need a graphics device that uses systemfonts, such as ragg.
+# The fonts need a graphics device that can find system fonts, such as ragg.
 library(ggplot2)
 
 cells <- expand.grid(x = 1:8, y = 1:6)
@@ -92,10 +91,10 @@ ggplot(cells, aes(x, y, level = people)) +
   coord_equal() +
   labs(caption = "NEW YORK WEST") +
   theme_urban()
-#> Warning: Can't find the font family "Urban Caps".
+#> Warning: Can't find the font family "Manifold Extended CF".
 #> ℹ Using the default sans-serif instead.
 #> This warning is displayed once per session.
-#> Warning: Can't find the font family "Urban Text".
+#> Warning: Can't find the font family "Manifold CF".
 #> ℹ Using the default sans-serif instead.
 #> This warning is displayed once per session.
 ```

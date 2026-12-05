@@ -171,8 +171,12 @@ the pitch.</p></dd>
 <dt id="arg-overprint">overprint<a class="anchor" aria-label="anchor" href="#arg-overprint"></a></dt>
 <dd><p>If <code>TRUE</code>, the layer is printed over what lies beneath it
 as a second ink would be: overlapping inks darken (the multiply blend
-mode). This needs a graphics device that supports compositing, such as
-those of the ragg and svglite packages, or <code><a href="https://rdrr.io/r/grDevices/cairo.html" class="external-link">cairo_pdf()</a></code>.</p></dd>
+mode). Two saturated inks multiply to a colour close to black. For a
+different mix, give the name of another blend mode: <code>"darken"</code>,
+<code>"overlay"</code>, <code>"soft.light"</code>, <code>"hard.light"</code>, <code>"color.burn"</code>,
+<code>"exclusion"</code>, or <code>"difference"</code>. The plot must use <code><a href="urban_panel.html">coord_urban()</a></code>,
+which composes the layers. The graphics device must support
+compositing, as those of the ragg package and <code><a href="https://rdrr.io/r/grDevices/cairo.html" class="external-link">cairo_pdf()</a></code> do.</p></dd>
 
 
 <dt id="arg-na-rm">na.rm<a class="anchor" aria-label="anchor" href="#arg-na-rm"></a></dt>
