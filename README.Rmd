@@ -17,7 +17,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-# nycggurban
+# nycggurban <img src="man/figures/nycggurban.png" align="right" width="360">
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/kjhealy/nycggurban/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/kjhealy/nycggurban/actions/workflows/R-CMD-check.yaml)
