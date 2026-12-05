@@ -3,7 +3,7 @@ test_that("urban_fonts() returns a family for caps and for text", {
 
   expect_equal(
     urban_fonts("manifold"),
-    list(caps = "Urban Caps", text = "Urban Text")
+    list(caps = "Manifold Extended CF", text = "Manifold CF")
   )
   expect_equal(
     urban_fonts("broadway"),

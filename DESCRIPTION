@@ -21,6 +21,7 @@ Suggests:
     nycdemog,
     nyclion,
     nycmaps,
+    png,
     ragg,
     rmarkdown,
     testthat (>= 3.0.0),

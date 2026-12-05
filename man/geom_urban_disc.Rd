@@ -109,8 +109,12 @@ the pitch.}
 
 \item{overprint}{If \code{TRUE}, the layer is printed over what lies beneath it
 as a second ink would be: overlapping inks darken (the multiply blend
-mode). This needs a graphics device that supports compositing, such as
-those of the ragg and svglite packages, or \code{cairo_pdf()}.}
+mode). Two saturated inks multiply to a colour close to black. For a
+different mix, give the name of another blend mode: \code{"darken"},
+\code{"overlay"}, \code{"soft.light"}, \code{"hard.light"}, \code{"color.burn"},
+\code{"exclusion"}, or \code{"difference"}. The plot must use \code{\link[=coord_urban]{coord_urban()}},
+which composes the layers. The graphics device must support
+compositing, as those of the ragg package and \code{cairo_pdf()} do.}
 
 \item{na.rm}{If \code{TRUE}, the default, cells with a missing \code{level} are
 dropped silently. A cell below the lowest class has no symbol in the

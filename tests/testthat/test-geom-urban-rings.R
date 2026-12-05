@@ -82,21 +82,79 @@ test_that("draw_key_urban_rings() draws nothing for a missing level", {
   expect_s3_class(draw_key_urban_rings(present, list(), 5), "pathgrob")
 })
 
-test_that("overprint wraps the layer in a multiply group", {
-  cells <- data.frame(x = 1:3, y = 1, level = 1:3)
-  plain <- ggplot2::ggplot(cells, ggplot2::aes(x, y, level = level)) +
-    geom_urban_rings()
-  over <- ggplot2::ggplot(cells, ggplot2::aes(x, y, level = level)) +
-    geom_urban_rings(overprint = TRUE) +
-    geom_urban_disc(overprint = TRUE)
+test_that("compose_overprints() multiplies a marked layer onto those beneath", {
+  mark <- function(overprint) {
+    grid::gTree(overprint = overprint, cl = "urban_symbols")
+  }
+  base <- grid::rectGrob()
+  plain <- mark(FALSE)
+  over <- mark(TRUE)
 
-  expect_s3_class(ggplot2::layer_grob(plain)[[1]], "urban_symbols")
-  rings <- ggplot2::layer_grob(over, 1)[[1]]
-  discs <- ggplot2::layer_grob(over, 2)[[1]]
-  expect_s3_class(rings, "GridGroup")
-  expect_equal(rings$op, "multiply")
-  expect_s3_class(discs, "GridGroup")
-  expect_s3_class(symbol_path(rings), "pathgrob")
+  expect_equal(compose_overprints(list(base, plain)), list(base, plain))
+
+  composed <- compose_overprints(list(base, plain, over))
+  expect_length(composed, 1)
+  expect_s3_class(composed[[1]], "GridGroup")
+  expect_equal(composed[[1]]$op, "multiply")
+  expect_identical(composed[[1]]$src, over)
+  expect_length(composed[[1]]$dst$children, 2)
+
+  # A marked layer with nothing beneath is drawn as it is.
+  expect_equal(compose_overprints(list(over, plain)), list(over, plain))
+  # Layers above an overprint stay outside the group.
+  expect_length(compose_overprints(list(base, over, plain)), 2)
+})
+
+test_that("overprinted inks darken where they overlap under coord_urban()", {
+  skip_if_not_installed("ragg")
+  skip_if_not_installed("png")
+  centre_pixel <- function(overprint, coord) {
+    cell <- data.frame(x = 1, y = 1)
+    p <- ggplot2::ggplot(cell, ggplot2::aes(x, y)) +
+      geom_urban_disc(ggplot2::aes(level = 5), colour = "#FF0000") +
+      geom_urban_rings(
+        ggplot2::aes(level = 7),
+        colour = "#0000FF",
+        overprint = overprint
+      ) +
+      coord +
+      ggplot2::theme_void()
+    file <- withr::local_tempfile(fileext = ".png")
+    ragg::agg_png(file, width = 100, height = 100, background = "white")
+    print(p)
+    grDevices::dev.off()
+    round(png::readPNG(file)[50, 50, 1:3], 2)
+  }
+
+  # Without overprinting the blue disc hides the red one. With it, pure red
+  # multiplied by pure blue is black.
+  expect_equal(centre_pixel(FALSE, coord_urban()), c(0, 0, 1))
+  expect_equal(centre_pixel(TRUE, coord_urban()), c(0, 0, 0))
+
+  panel <- sf::st_bbox(c(xmin = 0, ymin = 0, xmax = 2, ymax = 2), crs = 32618)
+  expect_equal(centre_pixel(TRUE, coord_urban(panel)), c(0, 0, 0))
+})
+
+test_that("overprint accepts other blend modes and rejects unknown ones", {
+  over <- grid::gTree(overprint = "darken", cl = "urban_symbols")
+  composed <- compose_overprints(list(grid::rectGrob(), over))
+
+  expect_equal(composed[[1]]$op, "darken")
+  expect_no_error(geom_urban_disc(overprint = "soft.light"))
+  expect_snapshot(error = TRUE, {
+    geom_urban_rings(overprint = "smudge")
+    geom_urban_square(overprint = 2)
+  })
+})
+
+test_that("overprint warns when the coord cannot compose layers", {
+  rlang::reset_warning_verbosity("nycggurban_overprint_coord")
+  cells <- data.frame(x = 1:3, y = 1, level = 1:3)
+  p <- ggplot2::ggplot(cells, ggplot2::aes(x, y, level = level)) +
+    geom_urban_rings(overprint = TRUE)
+
+  expect_warning(ggplot2::layer_grob(p), "has no effect without")
+  expect_no_warning(ggplot2::layer_grob(p + coord_urban()))
 })
 
 test_that("geom_urban_rings() matches the reference drawing", {

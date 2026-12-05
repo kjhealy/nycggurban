@@ -48,15 +48,15 @@ in the base-map tan unless a colour is given.
 }
 \section{Graphics devices}{
 
-The package registers the font sets through systemfonts. Draw plots that
-use this theme on a device that supports systemfonts, such as those of the
-ragg or svglite packages. The base \code{pdf()} device cannot use these fonts.
-Use \code{cairo_pdf()} for PDF output.
+The fonts are system fonts. Draw plots that use this theme on a device
+that can find system fonts, such as those of the ragg or svglite packages,
+or \code{cairo_pdf()} for PDF output. The base \code{pdf()} device cannot use these
+fonts.
 }
 
 \examples{
 \dontshow{if (interactive() || identical(Sys.getenv("IN_PKGDOWN"), "true")) withAutoprint(\{ # examplesIf}
-# The fonts need a graphics device that uses systemfonts, such as ragg.
+# The fonts need a graphics device that can find system fonts, such as ragg.
 library(ggplot2)
 
 cells <- expand.grid(x = 1:8, y = 1:6)

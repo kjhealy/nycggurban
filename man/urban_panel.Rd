@@ -15,7 +15,7 @@ urban_panel(
   anchor = c("southwest", "centre")
 )
 
-coord_urban(panel, ...)
+coord_urban(panel = NULL, ...)
 
 urban_panel_size(
   panel,
@@ -38,9 +38,11 @@ state plane system used for New York City.}
 \code{"centre"} of the panel.}
 
 \item{panel}{A panel made by \code{urban_panel()}, or any \code{bbox}, \code{sf}, or
-\code{sfc} object.}
+\code{sfc} object. For \code{coord_urban()} the default, \code{NULL}, gives a Cartesian
+coordinate system instead, for charts.}
 
-\item{...}{Other arguments passed on to \code{\link[ggplot2:coord_sf]{ggplot2::coord_sf()}}.}
+\item{...}{Other arguments passed on to \code{\link[ggplot2:coord_sf]{ggplot2::coord_sf()}}, or to
+\code{\link[ggplot2:coord_cartesian]{ggplot2::coord_cartesian()}} when \code{panel} is \code{NULL}.}
 
 \item{scale}{The denominator of the map scale. The default is the
 1:48,000 of the original atlas.}
@@ -54,7 +56,9 @@ the units of the result.}
 \code{urban_panel()} returns a \code{bbox} object, with the pitch in the
 units of \code{crs} in its \code{"pitch"} attribute.
 
-\code{coord_urban()} returns a ggplot2 coordinate system.
+\code{coord_urban()} returns a ggplot2 coordinate system. It is also
+what prints a layer over those beneath it when the layer has
+\code{overprint = TRUE}; see \code{\link[=geom_urban_disc]{geom_urban_disc()}}.
 
 \code{urban_panel_size()} returns a named numeric vector, \code{width} and
 \code{height}, suitable for \code{\link[ggplot2:ggsave]{ggplot2::ggsave()}}.

@@ -24,10 +24,7 @@ warning.
 
 \itemize{
 \item \code{"manifold"}, the default: Manifold Extended CF capitals, close to the
-extended grotesque of the original plates, with Manifold CF text. The
-package registers these as the families \code{"Urban Caps"} and
-\code{"Urban Text"}, because requesting the bold face of so large a family by
-name is unreliable.
+extended grotesque of the original plates, with Manifold CF text.
 \item \code{"broadway"}: Broadway capitals with Subway text.
 \item \code{"subway"}: Subway throughout.
 \item \code{"narroway"}: Narroway throughout.

@@ -54,21 +54,28 @@ urban_panel <- function(
 
 #' @rdname urban_panel
 #' @param panel A panel made by `urban_panel()`, or any `bbox`, `sf`, or
-#'   `sfc` object.
-#' @param ... Other arguments passed on to [ggplot2::coord_sf()].
-#' @return `coord_urban()` returns a ggplot2 coordinate system.
+#'   `sfc` object. For `coord_urban()` the default, `NULL`, gives a Cartesian
+#'   coordinate system instead, for charts.
+#' @param ... Other arguments passed on to [ggplot2::coord_sf()], or to
+#'   [ggplot2::coord_cartesian()] when `panel` is `NULL`.
+#' @return `coord_urban()` returns a ggplot2 coordinate system. It is also
+#'   what prints a layer over those beneath it when the layer has
+#'   `overprint = TRUE`; see [geom_urban_disc()].
 #' @export
-coord_urban <- function(panel, ...) {
+coord_urban <- function(panel = NULL, ...) {
+  if (is.null(panel)) {
+    return(overprint_coord(ggplot2::coord_cartesian(...)))
+  }
   check_spatial(panel)
   box <- sf::st_bbox(panel)
-  ggplot2::coord_sf(
+  overprint_coord(ggplot2::coord_sf(
     xlim = unname(box[c("xmin", "xmax")]),
     ylim = unname(box[c("ymin", "ymax")]),
     crs = sf::st_crs(box),
     datum = NA,
     expand = FALSE,
     ...
-  )
+  ))
 }
 
 #' @rdname urban_panel

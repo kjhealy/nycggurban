@@ -1,5 +1,12 @@
 # nycggurban (development version)
 
+* `overprint = TRUE` now multiplies a layer's ink with the layers beneath
+  it. It did not do so before: an overprinted layer simply covered those
+  beneath. The layers are composed by `coord_urban()`, so the plot must use
+  it, and `coord_urban()` with no panel is a Cartesian coordinate system for
+  charts.
+* The `"manifold"` font set now uses the Manifold CF families by their own
+  names, so the fonts also appear in PDFs made with `cairo_pdf()`.
 * The symbol geoms now work on charts as well as maps: each symbol is the
   largest that fits its cell, `pitch` may differ along `x` and `y`, and
   `theme_urban()` gains an `axes` argument.

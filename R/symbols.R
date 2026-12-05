@@ -32,14 +32,16 @@ symbol_extent <- function(data, params) {
 # of the panel known, and with it the largest round or square symbol that
 # fits a cell: cells are square on a map, but need not be on a chart.
 # `loops` is a function of the cell centres and half-sizes, all in npc.
+# `overprint` only marks the grob. The multiplying is done by coord_urban(),
+# which can see the layers beneath; see R/overprint.R.
 symbol_grob <- function(frame, data, overprint, loops) {
-  grob <- grid::gTree(
+  grid::gTree(
     frame = frame,
     loops = loops,
     fill = ggplot2::alpha(data$colour, data$alpha),
+    overprint = overprint,
     cl = "urban_symbols"
   )
-  overprint_grob(grob, overprint)
 }
 
 #' @exportS3Method grid::makeContent
@@ -72,15 +74,6 @@ symbol_key <- function(loops, data, default_colour) {
       col = NA
     )
   )
-}
-
-# Inks printed over one another darken, as on a press, when the layer is
-# composited with the multiply operator.
-overprint_grob <- function(grob, overprint) {
-  if (!isTRUE(overprint)) {
-    return(grob)
-  }
-  grid::groupGrob(grob, op = "multiply")
 }
 
 # Circles given as one radius per loop. Loops are sorted by cell, because

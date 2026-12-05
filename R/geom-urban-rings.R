@@ -64,6 +64,7 @@ geom_urban_rings <- function(
       "{.arg rings} and {.arg discs} must have one element per level, but have {length(rings)} and {length(discs)}."
     )
   }
+  check_overprint_mode(overprint)
   ggplot2::layer(
     geom = GeomUrbanRings,
     mapping = mapping,
@@ -121,6 +122,7 @@ GeomUrbanRings <- ggplot2::ggproto(
     overprint = FALSE
   ) {
     check_levels(data$level, discs)
+    check_overprint(overprint, coord)
     frame <- symbol_frame(data, panel_params, coord, pitch)
     symbol_grob(frame, data, overprint, function(x, y, rx, ry) {
       ring_loops(

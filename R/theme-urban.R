@@ -22,15 +22,15 @@
 #'   `fonts`.
 #'
 #' @section Graphics devices:
-#' The package registers the font sets through systemfonts. Draw plots that
-#' use this theme on a device that supports systemfonts, such as those of the
-#' ragg or svglite packages. The base `pdf()` device cannot use these fonts.
-#' Use `cairo_pdf()` for PDF output.
+#' The fonts are system fonts. Draw plots that use this theme on a device
+#' that can find system fonts, such as those of the ragg or svglite packages,
+#' or `cairo_pdf()` for PDF output. The base `pdf()` device cannot use these
+#' fonts.
 #'
 #' @return A ggplot2 theme.
 #' @export
 #' @examplesIf interactive() || identical(Sys.getenv("IN_PKGDOWN"), "true")
-#' # The fonts need a graphics device that uses systemfonts, such as ragg.
+#' # The fonts need a graphics device that can find system fonts, such as ragg.
 #' library(ggplot2)
 #'
 #' cells <- expand.grid(x = 1:8, y = 1:6)

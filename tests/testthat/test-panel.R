@@ -56,8 +56,17 @@ test_that("coord_urban() fixes the plot to the panel", {
   coord <- coord_urban(panel)
 
   expect_s3_class(coord, "CoordSf")
+  expect_s3_class(coord, "CoordUrban")
   expect_equal(coord$limits$x, unname(panel[c("xmin", "xmax")]))
   expect_equal(coord$limits$y, unname(panel[c("ymin", "ymax")]))
   expect_false(coord$expand)
   expect_snapshot(coord_urban(c(1, 2, 3, 4)), error = TRUE)
+})
+
+test_that("coord_urban() without a panel is Cartesian", {
+  coord <- coord_urban(xlim = c(0, 5))
+
+  expect_s3_class(coord, "CoordUrban")
+  expect_s3_class(coord, "CoordCartesian")
+  expect_equal(coord$limits$x, c(0, 5))
 })

@@ -8,10 +8,7 @@
 #'
 #' @section Font sets:
 #' - `"manifold"`, the default: Manifold Extended CF capitals, close to the
-#'   extended grotesque of the original plates, with Manifold CF text. The
-#'   package registers these as the families `"Urban Caps"` and
-#'   `"Urban Text"`, because requesting the bold face of so large a family by
-#'   name is unreliable.
+#'   extended grotesque of the original plates, with Manifold CF text.
 #' - `"broadway"`: Broadway capitals with Subway text.
 #' - `"subway"`: Subway throughout.
 #' - `"narroway"`: Narroway throughout.
@@ -28,53 +25,15 @@ urban_fonts <- function(
   fonts = c("manifold", "broadway", "subway", "narroway")
 ) {
   fonts <- rlang::arg_match(fonts)
-  if (fonts == "manifold") {
-    register_manifold()
-  }
-  families <- font_sets[[fonts]]
-  lapply(families, available_family)
+  lapply(font_sets[[fonts]], available_family)
 }
 
 font_sets <- list(
-  manifold = list(caps = "Urban Caps", text = "Urban Text"),
+  manifold = list(caps = "Manifold Extended CF", text = "Manifold CF"),
   broadway = list(caps = "Broadway", text = "Subway"),
   subway = list(caps = "Subway", text = "Subway"),
   narroway = list(caps = "Narroway", text = "Narroway")
 )
-
-manifold_faces <- list(
-  "Urban Caps" = list(
-    family = "Manifold Extended CF",
-    styles = c("Demi Bold", "Bold", "Demi Bold Oblique", "Bold Oblique")
-  ),
-  "Urban Text" = list(
-    family = "Manifold CF",
-    styles = c("Regular", "Bold", "Regular Oblique", "Bold Oblique")
-  )
-)
-
-# Register the Manifold faces under the package's own family names, if the
-# fonts are installed and not yet registered.
-register_manifold <- function() {
-  installed <- systemfonts::system_fonts()
-  registered <- systemfonts::registry_fonts()$family
-  for (name in setdiff(names(manifold_faces), registered)) {
-    spec <- manifold_faces[[name]]
-    faces <- installed[installed$family == spec$family, ]
-    paths <- faces$path[match(spec$styles, faces$style)]
-    if (anyNA(paths)) {
-      next
-    }
-    systemfonts::register_font(
-      name,
-      plain = paths[[1]],
-      bold = paths[[2]],
-      italic = paths[[3]],
-      bolditalic = paths[[4]]
-    )
-  }
-  invisible(NULL)
-}
 
 available_family <- function(family) {
   known <- c(

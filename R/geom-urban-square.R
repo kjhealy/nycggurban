@@ -68,6 +68,7 @@ geom_urban_square <- function(
   show.legend = NA,
   inherit.aes = TRUE
 ) {
+  check_overprint_mode(overprint)
   ggplot2::layer(
     geom = GeomUrbanSquare,
     mapping = mapping,
@@ -119,6 +120,7 @@ GeomUrbanSquare <- ggplot2::ggproto(
     overprint = FALSE
   ) {
     check_styles(data$style)
+    check_overprint(overprint, coord)
     frame <- symbol_frame(data, panel_params, coord, pitch)
     symbol_grob(frame, data, overprint, function(x, y, rx, ry) {
       style_loops(x, y, rx, ry, style = data$style, side = side)
