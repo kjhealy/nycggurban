@@ -1,5 +1,9 @@
 ---
 title: "Making a plate"
+opengraph:
+  image:
+    src: https://kjhealy.github.io/nycggurban/reference/figures/nycggurban.png
+    alt: "nycggurban hex logo: a map of New York City covered by a lattice of brick-red disc symbols."
 ---
 
 ```{r}

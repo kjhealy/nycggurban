@@ -4,6 +4,10 @@ authors:
 url: https://kjhealy.github.io/nycggurban/
 template:
   bootstrap: 5
+  opengraph:
+    image:
+      src: man/figures/nycggurban.png
+      alt: "nycggurban hex logo: a map of New York City covered by a lattice of brick-red disc symbols."
 reference:
 - title: Lattice
   contents:
