@@ -10,3 +10,4 @@
 ^README\.Rmd$
 ^vignettes/articles$
 ^\.github$
+^\.claude$
